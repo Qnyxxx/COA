@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commission on Audit - 74A Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --primary-light: #3b82f6;
+            --accent: #dc2626;
+            --success: #16a34a;
+            --warning: #ea580c;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+
+            --dark-bg: #0f172a;
+            --dark-surface: #1e293b;
+            --dark-border: #334155;
+            --dark-text: #f1f5f9;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: var(--dark-bg);
+            color: var(--dark-text);
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            padding: 24px 0;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        body.dark-mode .sidebar {
+            background: var(--dark-surface);
+            border-right-color: var(--dark-border);
+        }
+
+        .sidebar-header {
+            padding: 0 24px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        body.dark-mode .sidebar-title {
+            color: var(--dark-text);
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            color: var(--gray-600);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: var(--gray-100);
+            color: var(--primary);
+        }
+
+        body.dark-mode .nav-link:hover {
+            background: var(--dark-border);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(90deg, rgba(30, 64, 175, 0.1) 0%, transparent 100%);
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+            padding-right: 21px;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 24px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+
+        body.dark-mode .page-header h1 {
+            color: var(--dark-text);
+        }
+
+        .page-header p {
+            color: var(--gray-500);
+            font-size: 14px;
+        }
+
+        .controls {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-end;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .controls {
+            background: var(--dark-surface);
+            border: 1px solid var(--dark-border);
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .control-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+
+        body.dark-mode .control-group label {
+            color: var(--gray-300);
+        }
+
+        input[type="number"],
+        select {
+            padding: 10px 12px;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 14px;
+            min-width: 150px;
+        }
+
+        body.dark-mode input[type="number"],
+        body.dark-mode select {
+            background: var(--dark-border);
+            border-color: var(--dark-border);
+            color: var(--dark-text);
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(30, 64, 175, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--gray-200);
+            color: var(--gray-800);
+        }
+
+        body.dark-mode .btn-secondary {
+            background: var(--dark-border);
+            color: var(--dark-text);
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .table-container {
+            background: var(--dark-surface);
+            border: 1px solid var(--dark-border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: var(--gray-100);
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--gray-700);
+            border-bottom: 2px solid var(--gray-200);
+            white-space: nowrap;
+        }
+
+        body.dark-mode th {
+            background: var(--dark-border);
+            color: var(--gray-300);
+            border-bottom-color: var(--dark-border);
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--gray-100);
+            text-align: right;
+        }
+
+        body.dark-mode td {
+            border-bottom-color: var(--dark-border);
+        }
+
+        td:first-child {
+            text-align: left;
+            font-weight: 500;
+        }
+
+        tr:hover {
+            background: var(--gray-50);
+        }
+
+        body.dark-mode tr:hover {
+            background: var(--dark-border);
+        }
+
+        .month-header {
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.1) 0%, transparent 100%);
+            font-weight: 700;
+        }
+
+        .total-row {
+            background: var(--gray-100);
+            font-weight: 700;
+        }
+
+        body.dark-mode .total-row {
+            background: var(--dark-border);
+        }
+
+        .currency {
+            font-family: 'Courier New', monospace;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--gray-500);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: none;
+            font-size: 13px;
+        }
+
+        .alert.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            display: block;
+        }
+
+        .alert.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            table {
+                font-size: 11px;
+            }
+
+            th, td {
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">📋</div>
+            <div class="sidebar-title">CoA System</div>
+        </div>
+
+        <nav class="nav-menu">
+            <li class="nav-item">
+                <a href="dashboard.html" class="nav-link">
+                    <span>🏠</span>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="or_forms.html" class="nav-link">
+                    <span>📝</span>
+                    <span>OR Forms</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="saaf.html" class="nav-link">
+                    <span>📊</span>
+                    <span>SAAF</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="74a.html" class="nav-link active">
+                    <span>💰</span>
+                    <span>74A</span>
+                </a>
+            </li>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1>74A Form - Cash Examination</h1>
+            <p>Statement of Accountability for Cash and Cash Items</p>
+        </div>
+
+        <div id="alert-container"></div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-group">
+                <label for="year-select">Year</label>
+                <input type="number" id="year-select" min="2020" max="2050">
+            </div>
+
+            <div class="control-group">
+                <label for="location-filter">Location</label>
+                <input type="text" id="location-filter" placeholder="Search municipality...">
+            </div>
+
+            <button class="btn btn-secondary" onclick="load74AData()">Load Data</button>
+            <button class="btn btn-primary" onclick="export74A()">📄 Export as Word</button>
+        </div>
+
+        <!-- 74A Table -->
+        <div class="table-container">
+            <div id="74a-content">
+                <div class="empty-state">
+                    <div class="empty-state-icon">💰</div>
+                    <p>No 74A data available. Create OR Forms first to generate 74A data.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.5.2/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.2/firebase-auth.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCx5zayQ-VenN-c2Y4n4b65xtxQEVSYj70",
+            authDomain: "coa-auditing-system.firebaseapp.com",
+            projectId: "coa-auditing-system",
+            storageBucket: "coa-auditing-system.firebasestorage.app",
+            messagingSenderId: "208348817210",
+            appId: "1:208348817210:web:261a7b9d9f90e4ec1dd203"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        auth.onAuthStateChanged((user) => {
+            if (!user) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            document.getElementById('year-select').valueAsNumber = new Date().getFullYear();
+            load74AData();
+        });
+
+        async function load74AData() {
+            try {
+                const token = await auth.currentUser.getIdToken();
+                const year = document.getElementById('year-select').valueAsNumber;
+                const location = document.getElementById('location-filter').value;
+
+                let url = `/api/74a?year=${year}`;
+                if (location) {
+                    url += `&location=${encodeURIComponent(location)}`;
+                }
+
+                const response = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                display74ATable(data.data74a || [], year);
+
+            } catch (error) {
+                console.error('Error loading 74A data:', error);
+                showAlert('Error loading 74A data', 'error');
+            }
+        }
+
+        function display74ATable(data74a, year) {
+            const container = document.getElementById('74a-content');
+
+            if (!data74a || data74a.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">💰</div>
+                        <p>No 74A entries for selected year and location.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const months = [
+                'BALANCE OF LAST EXAMINATION',
+                'January 1-31', 'February 1-28/29', 'March 1-31', 'April 1-30',
+                'May 1-31', 'June 1-30', 'July 1-31', 'August 1-31',
+                'September 1-30', 'October 1-31', 'November 1-30', 'December 1-31'
+            ];
+
+            // Create data map
+            const dataMap = {};
+            data74a.forEach(entry => {
+                dataMap[entry.month] = entry.cashInLocalTreasuryGF || 0;
+            });
+
+            // Calculate total
+            const total = Object.values(dataMap).reduce((sum, val) => sum + parseFloat(val), 0);
+
+            const html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nature of Funds</th>
+                            <th>Cash in Local Treasury (GL)</th>
+                            <th>Cash in Local Treasury (GF)</th>
+                            <th>Cash in Local Treasury (TT)</th>
+                            <th>TOTAL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${months.map((month, index) => {
+                            const amount = dataMap[month] || 0;
+                            const isTotal = month === 'TOTAL DEBIT TO ACCOUNTABILITY';
+                            const isFirstMonth = index === 0;
+                            
+                            return `
+                                <tr class="${isTotal ? 'total-row' : isFirstMonth ? 'month-header' : ''}">
+                                    <td>${month}</td>
+                                    <td class="currency"></td>
+                                    <td class="currency">₱ ${parseFloat(amount).toLocaleString('en-PH', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                                    <td class="currency"></td>
+                                    <td class="currency">₱ ${parseFloat(amount).toLocaleString('en-PH', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                                </tr>
+                            `;
+                        }).join('')}
+                        <tr class="total-row">
+                            <td>TOTAL DEBIT TO ACCOUNTABILITY</td>
+                            <td class="currency"></td>
+                            <td class="currency"><strong>₱ ${parseFloat(total).toLocaleString('en-PH', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></td>
+                            <td class="currency"></td>
+                            <td class="currency"><strong>₱ ${parseFloat(total).toLocaleString('en-PH', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        async function export74A() {
+            try {
+                const token = await auth.currentUser.getIdToken();
+                const year = document.getElementById('year-select').valueAsNumber;
+                const location = document.getElementById('location-filter').value || 'All Locations';
+
+                const response = await fetch('/api/74a/export', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ year, location })
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `74A_${location}_${year}.docx`;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+
+                    showAlert('74A exported successfully!', 'success');
+                } else {
+                    showAlert('Failed to export 74A', 'error');
+                }
+            } catch (error) {
+                console.error('Error exporting 74A:', error);
+                showAlert('Error exporting 74A', 'error');
+            }
+        }
+
+        function showAlert(message, type) {
+            const container = document.getElementById('alert-container');
+            const alert = document.createElement('div');
+            alert.className = `alert ${type}`;
+            alert.textContent = message;
+            container.innerHTML = '';
+            container.appendChild(alert);
+
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

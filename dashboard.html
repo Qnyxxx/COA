@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commission on Audit - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --primary-light: #3b82f6;
+            --accent: #dc2626;
+            --success: #16a34a;
+            --warning: #ea580c;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+
+            /* Dark mode colors */
+            --dark-bg: #0f172a;
+            --dark-surface: #1e293b;
+            --dark-border: #334155;
+            --dark-text: #f1f5f9;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: var(--dark-bg);
+            color: var(--dark-text);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            padding: 24px 0;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark-mode .sidebar {
+            background: var(--dark-surface);
+            border-right-color: var(--dark-border);
+        }
+
+        .sidebar-header {
+            padding: 0 24px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        body.dark-mode .sidebar-title {
+            color: var(--dark-text);
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            color: var(--gray-600);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: var(--gray-100);
+            color: var(--primary);
+        }
+
+        body.dark-mode .nav-link:hover {
+            background: var(--dark-border);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(90deg, rgba(30, 64, 175, 0.1) 0%, transparent 100%);
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+            padding-right: 21px;
+        }
+
+        body.dark-mode .nav-link.active {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.15) 0%, transparent 100%);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 24px;
+            min-height: 100vh;
+            transition: margin 0.3s ease;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            background: white;
+            padding: 20px 24px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .top-bar {
+            background: var(--dark-surface);
+            border-color: var(--dark-border);
+            box-shadow: none;
+            border: 1px solid var(--dark-border);
+        }
+
+        .top-bar-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        body.dark-mode .top-bar-left h1 {
+            color: var(--dark-text);
+        }
+
+        .top-bar-left p {
+            color: var(--gray-500);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .dark-mode-toggle {
+            background: var(--gray-100);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            background: var(--dark-border);
+        }
+
+        .dark-mode-toggle:hover {
+            background: var(--gray-200);
+        }
+
+        body.dark-mode .dark-mode-toggle:hover {
+            background: var(--gray-600);
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--gray-900);
+        }
+
+        body.dark-mode .profile-name {
+            color: var(--dark-text);
+        }
+
+        .profile-role {
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            min-width: 200px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 2000;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        body.dark-mode .profile-dropdown {
+            background: var(--dark-surface);
+            border-color: var(--dark-border);
+        }
+
+        .profile-dropdown.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--gray-100);
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        body.dark-mode .dropdown-item {
+            border-bottom-color: var(--dark-border);
+            color: var(--dark-text);
+        }
+
+        .dropdown-item:hover {
+            background: var(--gray-100);
+            color: var(--primary);
+        }
+
+        body.dark-mode .dropdown-item:hover {
+            background: var(--dark-border);
+        }
+
+        .dropdown-item.logout {
+            color: var(--accent);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        body.dark-mode .card {
+            background: var(--dark-surface);
+            border: 1px solid var(--dark-border);
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .card-icon.orange {
+            background: rgba(234, 88, 12, 0.1);
+        }
+
+        .card-icon.blue {
+            background: rgba(30, 64, 175, 0.1);
+        }
+
+        .card-icon.green {
+            background: rgba(22, 163, 74, 0.1);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        body.dark-mode .card-title {
+            color: var(--dark-text);
+        }
+
+        .card-description {
+            color: var(--gray-500);
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        body.dark-mode .card-stats {
+            border-top-color: var(--dark-border);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-top: 4px;
+        }
+
+        /* Recent Activities */
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 16px;
+        }
+
+        body.dark-mode .section-title {
+            color: var(--dark-text);
+        }
+
+        .activity-container {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .activity-container {
+            background: var(--dark-surface);
+            border: 1px solid var(--dark-border);
+            box-shadow: none;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            border-bottom: 1px solid var(--gray-100);
+            transition: all 0.2s ease;
+        }
+
+        body.dark-mode .activity-item {
+            border-bottom-color: var(--dark-border);
+        }
+
+        .activity-item:hover {
+            background: var(--gray-50);
+        }
+
+        body.dark-mode .activity-item:hover {
+            background: var(--dark-border);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        body.dark-mode .activity-icon {
+            background: var(--dark-border);
+            color: var(--gray-400);
+        }
+
+        .activity-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--gray-900);
+        }
+
+        body.dark-mode .activity-title {
+            color: var(--dark-text);
+        }
+
+        .activity-time {
+            font-size: 12px;
+            color: var(--gray-400);
+            white-space: nowrap;
+        }
+
+        .activity-details {
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--gray-500);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .top-bar-right {
+                margin-top: 16px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">📋</div>
+            <div class="sidebar-title">CoA System</div>
+        </div>
+
+        <nav class="nav-menu">
+            <li class="nav-item">
+                <a href="dashboard.html" class="nav-link active" data-page="dashboard">
+                    <span>🏠</span>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="or_forms.html" class="nav-link" data-page="or_forms">
+                    <span>📝</span>
+                    <span>OR Forms</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="saaf.html" class="nav-link" data-page="saaf">
+                    <span>📊</span>
+                    <span>SAAF</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="74a.html" class="nav-link" data-page="74a">
+                    <span>💰</span>
+                    <span>74A</span>
+                </a>
+            </li>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="top-bar-left">
+                <h1>Dashboard</h1>
+                <p id="greeting">Good morning!</p>
+            </div>
+
+            <div class="top-bar-right">
+                <button class="dark-mode-toggle" id="dark-mode-btn" title="Toggle Dark Mode">
+                    🌙
+                </button>
+
+                <div class="profile-section" id="profile-section">
+                    <div class="profile-avatar" id="profile-initial">J</div>
+                    <div class="profile-info">
+                        <div class="profile-name" id="profile-name">John Doe</div>
+                        <div class="profile-role">Editor</div>
+                    </div>
+
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <div class="dropdown-item" onclick="viewProfile()">👤 View Profile</div>
+                        <div class="dropdown-item" onclick="editSettings()">⚙️ Settings</div>
+                        <div class="dropdown-item logout" onclick="logout()">🚪 Logout</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard-grid">
+            <div class="card" onclick="navigateTo('or_forms.html')">
+                <div class="card-header">
+                    <div class="card-icon orange">📋</div>
+                    <div>
+                        <div class="card-title">OR Forms</div>
+                        <div class="card-description">Manage Receipt Forms</div>
+                    </div>
+                </div>
+
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-number" id="or-count">0</div>
+                        <div class="stat-label">Total Forms</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="or-amount">₱0</div>
+                        <div class="stat-label">Total Amount</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" onclick="navigateTo('saaf.html')">
+                <div class="card-header">
+                    <div class="card-icon blue">📊</div>
+                    <div>
+                        <div class="card-title">SAAF</div>
+                        <div class="card-description">Accountability Summary</div>
+                    </div>
+                </div>
+
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-number" id="saaf-count">0</div>
+                        <div class="stat-label">Entries</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="saaf-range">0</div>
+                        <div class="stat-label">Serial Range</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" onclick="navigateTo('74a.html')">
+                <div class="card-header">
+                    <div class="card-icon green">💰</div>
+                    <div>
+                        <div class="card-title">74A Form</div>
+                        <div class="card-description">Cash Examination</div>
+                    </div>
+                </div>
+
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-number" id="74a-months">0</div>
+                        <div class="stat-label">Months Covered</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="74a-total">₱0</div>
+                        <div class="stat-label">Year Total</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activities / Live Ledger -->
+        <section>
+            <h2 class="section-title">Recent Activities (Last 20)</h2>
+            <div class="activity-container" id="activities-container">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📭</div>
+                    <p>No recent activities yet. Start by creating an OR Form!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.5.2/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.2/firebase-auth.js"></script>
+
+    <script>
+        // Initialize Firebase
+        const firebaseConfig = {
+            // REPLACE WITH YOUR FIREBASE CONFIG
+            apiKey: "AIzaSyCx5zayQ-VenN-c2Y4n4b65xtxQEVSYj70",
+            authDomain: "coa-auditing-system.firebaseapp.com",
+            projectId: "coa-auditing-system",
+            storageBucket: "coa-auditing-system.firebasestorage.app",
+            messagingSenderId: "208348817210",
+            appId: "1:208348817210:web:261a7b9d9f90e4ec1dd203"
+        };
+
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        // Check authentication
+        auth.onAuthStateChanged(async (user) => {
+            if (!user) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Load user data
+            loadUserData(user);
+            loadDashboardData();
+            setupEventListeners();
+        });
+
+        function loadUserData(user) {
+            const email = user.email;
+            const initial = email.charAt(0).toUpperCase();
+            const name = email.split('@')[0];
+
+            document.getElementById('profile-initial').textContent = initial;
+            document.getElementById('profile-name').textContent = name;
+
+            // Set greeting based on time
+            const hour = new Date().getHours();
+            let greeting = 'Good morning!';
+            if (hour >= 12 && hour < 18) greeting = 'Good afternoon!';
+            if (hour >= 18) greeting = 'Good evening!';
+            document.getElementById('greeting').textContent = greeting;
+        }
+
+        async function loadDashboardData() {
+            try {
+                const token = await auth.currentUser.getIdToken();
+
+                // Get OR Forms
+                const orResponse = await fetch('/api/or-forms', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const orData = await orResponse.json();
+                
+                if (orData.forms) {
+                    document.getElementById('or-count').textContent = orData.count;
+                    const totalAmount = orData.forms.reduce((sum, form) => sum + parseFloat(form.amount || 0), 0);
+                    document.getElementById('or-amount').textContent = `₱${totalAmount.toLocaleString('en-PH', {minimumFractionDigits: 2})}`;
+                    
+                    loadRecentActivities(orData.forms);
+                }
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+
+        function loadRecentActivities(forms) {
+            const container = document.getElementById('activities-container');
+            
+            if (!forms || forms.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <p>No recent activities yet. Start by creating an OR Form!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = forms.slice(0, 20).map(form => `
+                <div class="activity-item">
+                    <div class="activity-icon">📝</div>
+                    <div class="activity-content">
+                        <div class="activity-header">
+                            <div class="activity-title">${form.formType} Form Created</div>
+                            <div class="activity-time">${new Date(form.createdAt).toLocaleDateString()}</div>
+                        </div>
+                        <div class="activity-details">
+                            Serial: ${form.serialFrom}-${form.serialTo} | 
+                            Amount: ₱${parseFloat(form.amount).toLocaleString('en-PH', {minimumFractionDigits: 2})} |
+                            Location: ${form.municipality}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setupEventListeners() {
+            // Dark mode toggle
+            document.getElementById('dark-mode-btn').addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+                updateDarkModeIcon();
+            });
+
+            // Load dark mode preference
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark-mode');
+                updateDarkModeIcon();
+            }
+
+            // Profile dropdown
+            document.getElementById('profile-section').addEventListener('click', (e) => {
+                e.stopPropagation();
+                document.getElementById('profile-dropdown').classList.toggle('active');
+            });
+
+            document.addEventListener('click', () => {
+                document.getElementById('profile-dropdown').classList.remove('active');
+            });
+
+            // Update nav links
+            updateNavLinks();
+        }
+
+        function updateDarkModeIcon() {
+            const btn = document.getElementById('dark-mode-btn');
+            btn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        }
+
+        function updateNavLinks() {
+            const currentPage = window.location.pathname.split('/').pop() || 'dashboard.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === currentPage || (href === 'dashboard.html' && currentPage === '')) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+
+        function viewProfile() {
+            alert('Profile page coming soon!');
+        }
+
+        function editSettings() {
+            alert('Settings page coming soon!');
+        }
+
+        async function logout() {
+            try {
+                await auth.signOut();
+                localStorage.removeItem('authToken');
+                window.location.href = 'index.html';
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
